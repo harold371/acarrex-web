@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Acarrex Trucking: mudanzas y transporte de carga en Chiquinquirá. Cotiza por WhatsApp.">
+<title>Acarrex Trucking | Mudanzas y transporte en Chiquinquirá</title>
+
+<!-- Fuentes Google -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   Acarrex Trucking — estilos
+   Paleta: navy, rojo, amarillo, naranja
+   ============================================================ */
+:root{
+  --navy:#12306b;
+  --red:#ee2f35;
+  --yellow:#ffd93b;
+  --orange:#ff8a3d;
+  --bg:#fff8e6;
+  --ink:#10213f;
+  --card:#fff;
+  --muted:#4a5878;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1a38;
+    --ink:#fdf3da;
+    --card:#14295a;
+    --muted:#b9c4de;
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:400 1.05rem/1.6 Figtree,system-ui,sans-serif;
+  padding-top:env(safe-area-inset-top,0);
+  padding-bottom:env(safe-area-inset-bottom,0);
+}
+
+h1,h2,h3{
+  font-family:"Alfa Slab One",Georgia,serif;
+  font-weight:400;
+  line-height:1.1;
+  margin:0;
+}
+
+a{color:inherit}
+
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* ---------- Header ---------- */
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+header b{font-family:"Alfa Slab One",serif;font-weight:400;font-size:1.3rem;letter-spacing:.5px}
+nav a{text-decoration:none;margin-left:18px;font-weight:600;font-size:.95rem}
+nav a:hover{color:var(--yellow)}
+@media(max-width:620px){nav a:not(.btn){display:none}}
+
+/* ---------- Botones ---------- */
+.btn{
+  display:inline-block;
+  background:var(--red);
+  color:#fff;
+  font-weight:700;
+  text-decoration:none;
+  padding:13px 24px;
+  border-radius:999px;
+  border:0;
+  font-size:1rem;
+  cursor:pointer;
+  font-family:inherit;
+  transition:background .2s, transform .15s;
+}
+.btn:hover{background:#d11f26}
+.btn:active{transform:scale(.98)}
+.btn.alt{background:var(--yellow);color:var(--navy)}
+.btn.alt:hover{background:#f0c92c}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+
+/* ---------- Hero ---------- */
+.hero{
+  background:linear-gradient(180deg,var(--yellow) 0 55%,var(--red) 55% 100%);
+  color:var(--navy);
+  padding:48px 0 56px;
+  overflow:hidden;
+}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,7vw,4.4rem);color:var(--navy)}
+.hero p{max-width:34ch;font-size:1.2rem;font-weight:600;margin:18px 0 26px}
+.hero img{width:100%;max-width:400px;justify-self:center;border-radius:50%;box-shadow:0 0 0 8px var(--navy)}
+@media(max-width:760px){
+  .hero .wrap{grid-template-columns:1fr;text-align:center}
+  .hero p{margin-inline:auto}
+  .hero{background:linear-gradient(180deg,var(--yellow) 0 70%,var(--red) 70% 100%)}
+}
+
+/* ---------- Secciones ---------- */
+section{padding:64px 0}
+h2{font-size:clamp(1.8rem,4.5vw,2.6rem);color:var(--navy);margin-bottom:12px}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) h2{color:var(--yellow)}
+}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 32px}
+
+/* ---------- Grid de servicios ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.svc{background:var(--card);border-left:8px solid var(--red);padding:22px;border-radius:4px 18px 4px 18px}
+.svc:nth-child(2n){border-color:var(--navy)}
+.svc:nth-child(3n){border-color:var(--orange)}
+.svc h3{font-size:1.2rem;margin-bottom:8px;color:var(--navy)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .svc h3{color:var(--yellow)}
+}
+.svc p{margin:0;color:var(--muted)}
+
+/* ---------- Banda oscura ---------- */
+.band{background:var(--navy);color:#fff}
+.band h2{color:var(--yellow)}
+
+/* ---------- Stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;text-align:center}
+.stats strong{display:block;font:400 3.2rem/1 "Alfa Slab One",serif;color:var(--yellow)}
+
+/* ---------- Pasos ---------- */
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.steps li{counter-increment:s;background:var(--card);padding:16px 18px 16px 70px;border-radius:14px;position:relative}
+.steps li::before{
+  content:counter(s);
+  position:absolute;left:16px;top:50%;transform:translateY(-50%);
+  width:40px;height:40px;border-radius:50%;
+  background:var(--red);color:#fff;
+  display:grid;place-items:center;
+  font-family:"Alfa Slab One",serif;
+}
+.steps b{display:block}
+
+/* ---------- Formulario ---------- */
+form{
+  background:var(--card);
+  padding:24px;
+  border-radius:18px;
+  display:grid;
+  gap:14px;
+  max-width:560px;
+  box-shadow:0 0 0 3px var(--navy);
+}
+fieldset{
+  border:0;
+  padding:0;
+  margin:0;
+  display:grid;
+  gap:14px;
+}
+legend{
+  font-family:"Alfa Slab One",serif;
+  color:var(--navy);
+  font-size:1.05rem;
+  margin-bottom:6px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) legend{color:var(--yellow)}
+}
+label{font-weight:700;display:grid;gap:6px;font-size:.95rem}
+input,select,textarea{
+  font:inherit;
+  padding:11px 12px;
+  border:2px solid #b8c1d8;
+  border-radius:10px;
+  background:var(--bg);
+  color:var(--ink);
+  width:100%;
+  font-family:inherit;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--orange)}
+textarea{resize:vertical;min-height:80px}
+.req{color:var(--red);font-weight:700}
+.hint{font-size:.85rem;color:var(--muted);margin:0}
+
+/* ---------- Contacto ---------- */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px;align-items:start}
+.contact p{margin:6px 0}
+
+/* ---------- Footer ---------- */
+footer{
+  background:var(--red);
+  color:#fff;
+  text-align:center;
+  padding:20px;
+  padding-bottom:calc(20px + env(safe-area-inset-bottom,0));
+  font-weight:600;
+}
+footer a{color:#fff;text-decoration:underline}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <b>ACARREX</b>
+    <nav>
+      <a href="#servicios">Servicios</a>
+      <a href="#proceso">Cómo funciona</a>
+      <a href="#cotizar">Cotizar</a>
+      <a class="btn" href="https://wa.me/573202615230" target="_blank" rel="noopener" style="padding:8px 16px">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== HERO ===== -->
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Nosotros nos mudamos por ti</h1>
+        <p>Empacamos, cargamos y transportamos todo por ti, sin afanes ni contratiempos.</p>
+        <a class="btn" href="#cotizar">Pedir cotización</a>
+      </div>
+      <!-- Ilustración: camión SVG (reemplaza la imagen base64 pesada del original) -->
+      <svg viewBox="0 0 400 400" class="hero-img" aria-label="Ilustración de camión de mudanza" role="img"
+           style="width:100%;max-width:400px;justify-self:center;border-radius:50%;background:var(--navy);padding:30px">
+        <rect x="40" y="140" width="200" height="120" rx="10" fill="var(--yellow)"/>
+        <path d="M240 180 h60 l40 40 v40 h-100 z" fill="var(--red)"/>
+        <rect x="255" y="195" width="45" height="30" rx="4" fill="#fff" opacity="0.85"/>
+        <circle cx="100" cy="275" r="28" fill="#10213f"/>
+        <circle cx="100" cy="275" r="10" fill="#fff"/>
+        <circle cx="310" cy="275" r="28" fill="#10213f"/>
+        <circle cx="310" cy="275" r="10" fill="#fff"/>
+        <text x="130" y="215" font-family="Alfa Slab One, serif" font-size="28" fill="#10213f">ACARREX</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ===== SERVICIOS ===== -->
+  <section id="servicios">
+    <div class="wrap">
+      <h2>Nuestros servicios</h2>
+      <p class="lead">Soluciones de transporte y mudanza para hogares, oficinas y comercios en Chiquinquirá y alrededores.</p>
+      <div class="grid">
+        <article class="svc"><h3>Mudanzas residenciales</h3><p>Empaque, carga y descarga de tu hogar con cuidado en cada detalle.</p></article>
+        <article class="svc"><h3>Mudanzas de oficina</h3><p>Traslado de mobiliario, equipos y archivo con mínima interrupción.</p></article>
+        <article class="svc"><h3>Transporte de carga</h3><p>Movemos mercancía, materiales y mobiliario a donde lo necesites.</p></article>
+        <article class="svc"><h3>Embalaje profesional</h3><p>Protegemos tus objetos frágiles con materiales adecuados.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS ===== -->
+  <section class="band">
+    <div class="wrap">
+      <h2>Por qué elegirnos</h2>
+      <div class="stats">
+        <div><strong>+500</strong><span>Mudanzas realizadas</span></div>
+        <div><strong>+10</strong><span>Años de experiencia</span></div>
+        <div><strong>100%</strong><span>Compromiso y cuidado</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROCESO ===== -->
+  <section id="proceso">
+    <div class="wrap">
+      <h2>Cómo funciona</h2>
+      <p class="lead">En cuatro pasos sencillos coordinamos tu mudanza o transporte.</p>
+      <ol class="steps">
+        <li><b>Cuéntanos qué necesitas</b>Completa el formulario con tus datos y los detalles de tu mudanza.</li>
+        <li><b>Recibe tu cotización</b>Te contactamos por WhatsApp con el precio y la disponibilidad.</li>
+        <li><b>Agenda el servicio</b>Elegimos juntos el día y la hora que mejor te convenga.</li>
+        <li><b>Nos encargamos de todo</b>Empacamos, cargamos, transportamos y entregamos.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== COTIZAR ===== -->
+  <section id="cotizar">
+    <div class="wrap">
+      <h2>Pide tu cotización</h2>
+      <p class="lead">Déjanos tus datos y los detalles de tu servicio. Te responderemos por WhatsApp.</p>
+
+      <form id="form-cotizacion" novalidate>
+        <!-- Datos del cliente -->
+        <fieldset>
+          <legend>1. Tus datos</legend>
+
+          <label>
+            Nombre completo <span class="req">*</span>
+            <input type="text" id="cliente-nombre" name="nombre" autocomplete="name"
+                   placeholder="Ej: María Pérez" required minlength="2" maxlength="80">
+          </label>
+
+          <label>
+            Número de celular <span class="req">*</span>
+            <input type="tel" id="cliente-celular" name="celular" autocomplete="tel"
+                   placeholder="Ej: 320 123 4567" required inputmode="tel"
+                   pattern="[0-9+\s()-]{7,20}">
+          </label>
+
+          <label>
+            Correo electrónico
+            <input type="email" id="cliente-correo" name="correo" autocomplete="email"
+                   placeholder="Ej: maria@correo.com">
+          </label>
+
+          <label>
+            WhatsApp (si es distinto al celular)
+            <input type="tel" id="cliente-whatsapp" name="whatsapp" autocomplete="tel"
+                   placeholder="Ej: 320 123 4567" inputmode="tel">
+          </label>
+
+          <label>
+            Dirección de recogida <span class="req">*</span>
+            <input type="text" id="cliente-direccion" name="direccion" autocomplete="street-address"
+                   placeholder="Ej: Calle 10 #5-23, Barrio Centro, Chiquinquirá" required minlength="5">
+          </label>
+        </fieldset>
+
+        <!-- Detalles del servicio -->
+        <fieldset>
+          <legend>2. Detalles del servicio</legend>
+
+          <label>
+            Tipo de servicio <span class="req">*</span>
+            <select id="servicio-tipo" name="servicio" required>
+              <option value="">Selecciona una opción</option>
+              <option>Mudanza residencial</option>
+              <option>Mudanza de oficina</option>
+              <option>Transporte de carga</option>
+              <option>Embalaje profesional</option>
+              <option>Otro</option>
+            </select>
+          </label>
+
+          <label>
+            Fecha tentativa
+            <input type="date" id="servicio-fecha" name="fecha">
+          </label>
+
+          <label>
+            Dirección de entrega (si aplica)
+            <input type="text" id="servicio-entrega" name="entrega"
+                   placeholder="Ej: Carrera 8 #12-45, Bogotá">
+          </label>
+
+          <label>
+            Cuéntanos más sobre tu mudanza o carga
+            <textarea id="servicio-detalle" name="detalle" maxlength="600"
+                      placeholder="Ej: Apartaestudio de 2 habitaciones, incluye nevera y sofá. Tercer piso sin ascensor."></textarea>
+          </label>
+        </fieldset>
+
+        <p class="hint">
+          Los campos marcados con <span class="req">*</span> son obligatorios.
+          Al enviar, se abrirá WhatsApp con tu solicitud prellenada.
+        </p>
+
+        <button type="submit" class="btn">Enviar por WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== CONTACTO ===== -->
+  <section class="band" id="contacto">
+    <div class="wrap contact">
+      <div>
+        <h2>Contacto</h2>
+        <p>📍 Chiquinquirá, Boyacá, Colombia</p>
+        <p>📞 <a href="tel:+573202615230" style="color:#fff">+57 320 261 5230</a></p>
+        <p>💬 <a href="https://wa.me/573202615230" target="_blank" rel="noopener" style="color:#ffd93b">Escríbenos por WhatsApp</a></p>
+      </div>
+      <div>
+        <h2>Horario</h2>
+        <p>Lunes a sábado: 7:00 a.m. – 6:00 p.m.</p>
+        <p>Domingos y festivos: previa coordinación</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © <span id="anio"></span> Acarrex Trucking · Chiquinquirá, Boyacá
+</footer>
+
+<script>
+/* ============================================================
+   Acarrex — lógica del formulario de cotización
+   Envía la solicitud por WhatsApp con mensaje prellenado.
+   ============================================================ */
+
+// Número de WhatsApp de la empresa (formato internacional, sin + ni espacios)
+const WHATSAPP_EMPRESA = "573202615230";
+
+document.getElementById("anio").textContent = new Date().getFullYear();
+
+const form = document.getElementById("form-cotizacion");
+
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  // Recoger y normalizar valores
+  const nombre    = document.getElementById("cliente-nombre").value.trim();
+  const celular   = document.getElementById("cliente-celular").value.trim();
+  const correo    = document.getElementById("cliente-correo").value.trim();
+  const whatsapp  = document.getElementById("cliente-whatsapp").value.trim();
+  const direccion = document.getElementById("cliente-direccion").value.trim();
+  const servicio  = document.getElementById("servicio-tipo").value;
+  const fecha     = document.getElementById("servicio-fecha").value;
+  const entrega   = document.getElementById("servicio-entrega").value.trim();
+  const detalle   = document.getElementById("servicio-detalle").value.trim();
+
+  // Validación básica (el navegador ya valida required/pattern/email,
+  // pero reforzamos por si se desactiva el HTML5)
+  if (!nombre || !celular || !direccion || !servicio) {
+    alert("Por favor completa los campos obligatorios (*).");
+    return;
+  }
+
+  // Construir el mensaje de WhatsApp
+  const lineas = [
+    "Hola Acarrex, quiero solicitar una cotización:",
+    "",
+    "— DATOS DEL CLIENTE —",
+    `Nombre: ${nombre}`,
+    `Celular: ${celular}`,
+    correo   ? `Correo: ${correo}` : null,
+    whatsapp ? `WhatsApp: ${whatsapp}` : null,
+    `Dirección de recogida: ${direccion}`,
+    "",
+    "— SERVICIO —",
+    `Tipo: ${servicio}`,
+    fecha   ? `Fecha tentativa: ${fecha}` : null,
+    entrega ? `Dirección de entrega: ${entrega}` : null,
+    detalle ? `Detalles: ${detalle}` : null,
+  ].filter(Boolean);
+
+  const mensaje = encodeURIComponent(lineas.join("\n"));
+  const url = `https://wa.me/${WHATSAPP_EMPRESA}?text=${mensaje}`;
+
+  // Abrir WhatsApp en nueva pestaña
+  window.open(url, "_blank", "noopener");
+});
+
+/* Mostrar/ocultar el campo de WhatsApp según se complete el celular (mejora UX) */
+document.getElementById("cliente-celular").addEventListener("input", function () {
+  const waInput = document.getElementById("cliente-whatsapp");
+  if (!waInput.value) waInput.placeholder = this.value || "Ej: 320 123 4567";
+});
+</script>
+
+</body>
+</html>
